@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="archBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05110c" />
+      <stop offset="100%" stop-color="#140a04" />
+    </linearGradient>
+    <linearGradient id="nodeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="rgba(255,255,255,.14)" />
+      <stop offset="100%" stop-color="rgba(255,255,255,.04)" />
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff6b00" />
+      <stop offset="100%" stop-color="#ff2a5f" />
+    </linearGradient>
+    <filter id="nodeGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="linkGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#archBg)" />
+
+  <!-- Isometric grid floor -->
+  <g stroke="rgba(255,183,3,.12)" stroke-width="1">
+    <line x1="0" y1="150" x2="1200" y2="150" />
+    <path d="M 200 150 L 600 30 L 1000 150" fill="none" />
+    <path d="M 200 150 L 400 150 L 600 30 L 400 30 Z" fill="none" />
+    <path d="M 1000 150 L 800 150 L 600 30 L 800 30 Z" fill="none" />
+  </g>
+
+  <!-- Connecting links -->
+  <g id="links">
+    <path id="linkHome" d="M 230 150 Q 300 100 350 60" fill="none" stroke="rgba(255,183,3,.45)" stroke-width="2.5" filter="url(#linkGlow)">
+      <animate attributeName="stroke-dashoffset" values="0;520" dur="3s" repeatCount="indefinite" />
+    </path>
+    <path id="linkMenu" d="M 430 150 Q 480 110 530 60" fill="none" stroke="rgba(46,204,113,.45)" stroke-width="2.5" filter="url(#linkGlow)">
+      <animate attributeName="stroke-dashoffset" values="0;520" dur="3.2s" repeatCount="indefinite" />
+    </path>
+    <path id="linkOrder" d="M 630 150 Q 720 100 780 60" fill="none" stroke="rgba(255,183,3,.45)" stroke-width="2.5" filter="url(#linkGlow)">
+      <animate attributeName="stroke-dashoffset" values="0;520" dur="3.4s" repeatCount="indefinite" />
+    </path>
+    <path id="linkContact" d="M 350 240 Q 400 190 500 150" fill="none" stroke="rgba(46,204,113,.45)" stroke-width="2.5" filter="url(#linkGlow)">
+      <animate attributeName="stroke-dashoffset" values="0;520" dur="3.1s" repeatCount="indefinite" />
+    </path>
+    <path id="linkThanks" d="M 780 240 Q 720 190 600 150" fill="none" stroke="rgba(255,183,3,.45)" stroke-width="2.5" filter="url(#linkGlow)">
+      <animate attributeName="stroke-dashoffset" values="0;520" dur="3.5s" repeatCount="indefinite" />
+    </path>
+  </g>
+
+  <!-- Data packets traveling along paths -->
+  <g id="packets">
+    <circle cx="230" cy="150" r="5" fill="#ff6b00" filter="url(#nodeGlow)">
+      <animateMotion path="M 230 150 Q 300 100 350 60" dur="2.6s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values=".6;1;0" dur="2.6s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="430" cy="150" r="5" fill="#2ecc71" filter="url(#nodeGlow)">
+      <animateMotion path="M 430 150 Q 480 110 530 60" dur="2.8s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values=".6;1;0" dur="2.8s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="630" cy="150" r="5" fill="#ff6b00" filter="url(#nodeGlow)">
+      <animateMotion path="M 630 150 Q 720 100 780 60" dur="3s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values=".6;1;0" dur="3s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="350" cy="240" r="5" fill="#2ecc71" filter="url(#nodeGlow)">
+      <animateMotion path="M 350 240 Q 400 190 500 150" dur="2.7s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values=".6;1;0" dur="2.7s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="780" cy="240" r="5" fill="#ff6b00" filter="url(#nodeGlow)">
+      <animateMotion path="M 780 240 Q 720 190 600 150" dur="2.9s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values=".6;1;0" dur="2.9s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- Module nodes (isometric hexagons) -->
+  <g id="nodes" font-family="Outfit,Inter,sans-serif" font-size="12.5" font-weight="800" text-anchor="middle">
+    <!-- Home Video Hero -->
+    <g transform="translate(290, 60)">
+      <polygon points="0,-28 28,-14 28,14 0,28 -28,14 -28,-14" fill="url(#nodeGrad)" stroke="#ffb703" stroke-width="2" filter="url(#nodeGlow)" opacity=".92" />
+      <rect x="-34" y="36" width="68" height="16" rx="8" fill="rgba(4,12,8,.85)" stroke="rgba(255,183,3,.35)" stroke-width="1" />
+      <text x="0" y="48" fill="#ffb703">Home Video Hero</text>
+    </g>
+    <!-- Interactive Juice Menu -->
+    <g transform="translate(530, 60)">
+      <polygon points="0,-28 28,-14 28,14 0,28 -28,14 -28,-14" fill="url(#nodeGrad)" stroke="#b6f24a" stroke-width="2" filter="url(#nodeGlow)" opacity=".92" />
+      <rect x="-40" y="36" width="80" height="16" rx="8" fill="rgba(4,12,8,.85)" stroke="rgba(182,242,74,.35)" stroke-width="1" />
+      <text x="0" y="48" fill="#b6f24a">Interactive Juice Menu</text>
+    </g>
+    <!-- Live Order Configurator -->
+    <g transform="translate(840, 60)">
+      <polygon points="0,-28 28,-14 28,14 0,28 -28,14 -28,-14" fill="url(#nodeGrad)" stroke="#ff6b00" stroke-width="2" filter="url(#nodeGlow)" opacity=".92" />
+      <rect x="-44" y="36" width="88" height="16" rx="8" fill="rgba(4,12,8,.85)" stroke="rgba(255,107,0,.35)" stroke-width="1" />
+      <text x="0" y="48" fill="#ff6b00">Live Order Configurator</text>
+    </g>
+    <!-- Contact & Location -->
+    <g transform="translate(420, 230)">
+      <polygon points="0,-28 28,-14 28,14 0,28 -28,14 -28,-14" fill="url(#nodeGrad)" stroke="#2ecc71" stroke-width="2" filter="url(#nodeGlow)" opacity=".92" />
+      <rect x="-38" y="36" width="76" height="16" rx="8" fill="rgba(4,12,8,.85)" stroke="rgba(46,204,113,.35)" stroke-width="1" />
+      <text x="0" y="48" fill="#2ecc71">Contact &amp; Location</text>
+    </g>
+    <!-- Animated Thank-You Flow -->
+    <g transform="translate(660, 230)">
+      <polygon points="0,-28 28,-14 28,14 0,28 -28,14 -28,-14" fill="url(#nodeGrad)" stroke="#ff2a5f" stroke-width="2" filter="url(#nodeGlow)" opacity=".92" />
+      <rect x="-46" y="36" width="92" height="16" rx="8" fill="rgba(4,12,8,.85)" stroke="rgba(255,42,95,.35)" stroke-width="1" />
+      <text x="0" y="48" fill="#ff2a5f">Animated Thank-You Flow</text>
+    </g>
+  </g>
+
+  <!-- Core: Zero-Dependency Responsive Web Web Core -->
+  <g transform="translate(600, 150)">
+    <circle r="52" fill="none" stroke="url(#coreGrad)" stroke-width="4" filter="url(#nodeGlow)">
+      <animate attributeName="stroke-dashoffset" values="0;326" dur="2s" repeatCount="indefinite" />
+    </circle>
+    <circle r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2" opacity=".6" />
+    <rect x="-86" y="62" width="172" height="20" rx="10" fill="rgba(4,12,8,.85)" stroke="rgba(255,255,255,.15)" stroke-width="1" />
+    <text x="0" y="74" fill="#fff" font-family="Outfit,Inter,sans-serif" font-size="16" font-weight="900" letter-spacing=".08em" style="filter:url(#nodeGlow)">Zero-Dependency Responsive Web Core</text>
+  </g>
+
+  <!-- Direction arrows -->
+  <g fill="#fff" opacity=".55">
+    <path d="M 230 150 Q 300 100 350 60" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5">
+      <animate attributeName="stroke-dashoffset" values="0;520" dur="3s" repeatCount="indefinite" />
+    </path>
+    <path d="M 430 150 Q 480 110 530 60" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5">
+      <animate attributeName="stroke-dashoffset" values="0;520" dur="3.2s" repeatCount="indefinite" />
+    </path>
+    <path d="M 630 150 Q 720 100 780 60" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5">
+      <animate attributeName="stroke-dashoffset" values="0;520" dur="3.4s" repeatCount="indefinite" />
+    </path>
+    <path d="M 350 240 Q 400 190 500 150" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5">
+      <animate attributeName="stroke-dashoffset" values="0;520" dur="3.1s" repeatCount="indefinite" />
+    </path>
+    <path d="M 780 240 Q 720 190 600 150" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5">
+      <animate attributeName="stroke-dashoffset" values="0;520" dur="3.5s" repeatCount="indefinite" />
+    </path>
+  </g>
+</svg>
