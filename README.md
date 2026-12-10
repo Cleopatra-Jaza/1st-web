@@ -19,6 +19,55 @@
 
 ---
 
+## 🍹 Signature Juice Menu Gallery
+
+Real studio photography of our handcrafted blends. Every image below is a local photo served from `assets/images/`.
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="assets/images/mango-juice.jpg" width="260" alt="Mango Juice" /><br />
+      <b>Mango Juice</b><br />
+      <span style="color:#ffb703;">Alphonso mango • lime</span><br />
+      <b>$5.50</b>
+    </td>
+    <td align="center">
+      <img src="assets/images/berry-juice.jpg" width="260" alt="Berry Juice" /><br />
+      <b>Berry Juice</b><br />
+      <span style="color:#ffb703;">Strawberries • ice • vanilla</span><br />
+      <b>$5.80</b>
+    </td>
+    <td align="center">
+      <img src="assets/images/orange-juice.jpg" width="260" alt="Orange Juice" /><br />
+      <b>Orange Juice</b><br />
+      <span style="color:#ffb703;">Valencia oranges</span><br />
+      <b>$4.50</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="assets/images/kiwi-juice.jpg" width="260" alt="Kiwi Juice" /><br />
+      <b>Kiwi Juice</b><br />
+      <span style="color:#ffb703;">Ripe kiwi • lime</span><br />
+      <b>$4.90</b>
+    </td>
+    <td align="center">
+      <img src="assets/images/watermelon-juice.jpg" width="260" alt="Watermelon Juice" /><br />
+      <b>Watermelon Juice</b><br />
+      <span style="color:#ffb703;">Watermelon • mint</span><br />
+      <b>$4.20</b>
+    </td>
+    <td align="center">
+      <img src="assets/images/avocado-shake.jpg" width="260" alt="Avocado Shake" /><br />
+      <b>Avocado Shake</b><br />
+      <span style="color:#ffb703;">Avocado • milk • honey</span><br />
+      <b>$6.50</b>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 📱 Visual Showcase
 
 JuiceVerse is a zero-dependency, single-file responsive juice bar built entirely in `index.html`. It runs five views through a hash-based router on one persistent background layer: a **Home Video Hero**, an **Interactive Juice Menu**, a **Live Order Configurator**, **Contact & Location**, and an **Animated Thank-You Flow**.
@@ -54,11 +103,19 @@ Five feature modules connect into the **Zero-Dependency Responsive Web Core**, w
 ├── assets/
 │   ├── divider-citrus.svg
 │   ├── hero-juice-3d.svg
-│   └── architecture-juice-3d.svg
+│   ├── architecture-juice-3d.svg
+│   └── images/
+│       ├── hero-juice.jpg
+│       ├── mango-juice.jpg
+│       ├── berry-juice.jpg
+│       ├── orange-juice.jpg
+│       ├── kiwi-juice.jpg
+│       ├── watermelon-juice.jpg
+│       └── avocado-shake.jpg
 └── README.md
 ```
 
-All website code lives in `index.html` (HTML + embedded CSS + embedded JS). The `assets/` folder holds the three animated SVG showcase graphics used by this README.
+All website code lives in `index.html` (HTML + embedded CSS + embedded JS). The `assets/` folder holds the animated SVG showcase graphics and real studio juice photography used by this README.
 </details>
 
 <details>
