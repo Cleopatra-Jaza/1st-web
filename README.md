@@ -8,10 +8,10 @@
 
 <p align="center">
   <a href="https://1st-web-eta.vercel.app/"><img src="https://img.shields.io/badge/LIVE%20DEMO-Vercel-ff6b00?style=for-the-badge&amp;logo=vercel" alt="Live Demo" /></a>
-  <a href="https://1st-web-eta.vercel.app/"><img src="https://img.shields.io/badge/HTML5-%2305110c?style=for-the-badge&amp;logo=html5&amp;logoColor=fff" alt="HTML5" /></a>
-  <a href="https://1st-web-eta.vercel.app/"><img src="https://img.shields.io/badge/CSS3-%2305110c?style=for-the-badge&amp;logo=css3&amp;logoColor=fff" alt="CSS3" /></a>
+  <a href="https://1st-web-eta.vercel.app/"><img src="https://img.shields.io/badge/HTML5-%23060d0a?style=for-the-badge&amp;logo=html5&amp;logoColor=fff" alt="HTML5" /></a>
+  <a href="https://1st-web-eta.vercel.app/"><img src="https://img.shields.io/badge/CSS3-%23060d0a?style=for-the-badge&amp;logo=css3&amp;logoColor=fff" alt="CSS3" /></a>
   <a href="https://1st-web-eta.vercel.app/"><img src="https://img.shields.io/badge/JavaScript-%23ff6b00?style=for-the-badge&amp;logo=javascript&amp;logoColor=fff" alt="JavaScript" /></a>
-  <a href="https://1st-web-eta.vercel.app/"><img src="https://img.shields.io/badge/Responsive%20UI-%2305110c?style=for-the-badge" alt="Responsive UI" /></a>
+  <a href="https://1st-web-eta.vercel.app/"><img src="https://img.shields.io/badge/Responsive%20UI-%23060d0a?style=for-the-badge" alt="Responsive UI" /></a>
   <a href="https://1st-web-eta.vercel.app/"><img src="https://img.shields.io/badge/MIT%20License-%23ff2a5f?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
@@ -23,6 +23,8 @@
 
 JuiceVerse is a zero-dependency, single-file responsive juice bar built entirely in `index.html`. It runs five views through a hash-based router on one persistent background layer: a **Home Video Hero**, an **Interactive Juice Menu**, a **Live Order Configurator**, **Contact & Location**, and an **Animated Thank-You Flow**.
 
+All views share one `index.html` file — no build step, no framework, no external dependencies beyond Google Fonts.
+
 | Page / Module | File | Route | Description |
 |---|---|---|---|
 | Home Video Hero | `index.html` | `#/home` | Full-bleed hero with parallax glass panel, floating fruit, splash rings, and feature stats. |
@@ -31,11 +33,7 @@ JuiceVerse is a zero-dependency, single-file responsive juice bar built entirely
 | Contact & Location | `index.html` | `#/contact` | Shop details, opening hours, delivery info, map embed, and social/WhatsApp links. |
 | Animated Thank-You Flow | `index.html` | `#/thanks` | Animated juice character with wobbling liquid, rising bubbles, and waving hand. |
 
-All views share one `index.html` file — no build step, no framework, no external dependencies beyond Google Fonts.
-
-<p align="center">
-  <img src="assets/divider-citrus.svg" alt="Citrus telemetry divider" width="100%" />
-</p>
+---
 
 ## 🏗️ System Architecture
 
@@ -101,7 +99,4 @@ Then visit `http://localhost:8000`.
 
 MIT License — see the LICENSE file for details.
 
-<p align="center">
-  <img src="assets/divider-citrus.svg" alt="Citrus telemetry divider" width="100%" />
-</p>
 <p align="center"><sub>JuiceVerse — fresh fruit juices pressed to order, every single day. 🍊</sub></p>
