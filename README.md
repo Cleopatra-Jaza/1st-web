@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://1st-web-eta.vercel.app/">
-    <img src="assets/hero-juice-3d.svg" alt="Fresh Juice Shop 3D Banner" width="100%" />
+    <img src="assets/hero-juice-3d.svg" alt="JuiceVerse 3D Animated Showcase" width="100%" />
   </a>
 </p>
 
