@@ -1,10 +1,19 @@
 # 🍹 JuiceVerse — Fresh Fruits. Fresh Juice. Fresh You.
 
-<p align="center">
-  <a href="https://1st-web-eta.vercel.app/">
-    <img src="assets/hero-juice-3d.svg" alt="JuiceVerse 3D Animated Showcase" width="100%" />
-  </a>
-</p>
+<table align="center">
+  <tr>
+    <td width="55%" align="center">
+      <a href="https://1st-web-eta.vercel.app/">
+        <img src="assets/hero-juice-3d.svg" alt="JuiceVerse HUD" width="100%" />
+      </a>
+    </td>
+    <td width="45%" align="center">
+      <a href="https://1st-web-eta.vercel.app/">
+        <img src="assets/images/hero-juice.jpg" alt="Fresh Cold-Pressed Juice" width="100%" />
+      </a>
+    </td>
+  </tr>
+</table>
 
 <p align="center">
   <a href="https://1st-web-eta.vercel.app/"><img src="https://img.shields.io/badge/LIVE%20DEMO-Vercel-ff6b00?style=for-the-badge&amp;logo=vercel" alt="Live Demo" /></a>

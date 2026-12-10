@@ -1,309 +1,107 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" preserveAspectRatio="xMidYMid slice">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <radialGradient id="gradBack" cx="50%" cy="50%" r="80%">
+    <radialGradient id="bgVignette" cx="50%" cy="50%" r="75%">
       <stop offset="0%" stop-color="#0c1a12" />
-      <stop offset="100%" stop-color="#040b08" />
+      <stop offset="100%" stop-color="#060d0a" />
     </radialGradient>
 
-    <radialGradient id="gradSpot" cx="860" cy="300" r="520">
-      <stop offset="0%" stop-color="#ffb703" stop-opacity=".34" />
-      <stop offset="38%" stop-color="#ff6b00" stop-opacity=".14" />
-      <stop offset="100%" stop-color="#040b08" stop-opacity="0" />
-    </radialGradient>
-
-    <linearGradient id="gradGlass" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="rgba(255,255,255,.5)" />
-      <stop offset="30%" stop-color="rgba(255,255,255,.12)" />
-      <stop offset="70%" stop-color="rgba(255,255,255,.08)" />
-      <stop offset="100%" stop-color="rgba(255,255,255,.45)" />
-    </linearGradient>
-
-    <linearGradient id="gradLiquid" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffb703" />
-      <stop offset="50%" stop-color="#ff8c1a" />
-      <stop offset="100%" stop-color="#c94a0f" />
-    </linearGradient>
-    <linearGradient id="gradLiquidTop" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffd966" />
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff6b00" />
       <stop offset="50%" stop-color="#ffb703" />
-      <stop offset="100%" stop-color="#ffd966" />
+      <stop offset="100%" stop-color="#ff6b00" />
     </linearGradient>
 
-    <linearGradient id="gradSpec" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="rgba(255,255,255,.9)" />
-      <stop offset="100%" stop-color="rgba(255,255,255,0)" />
-    </linearGradient>
+    <radialGradient id="scanGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffb703" stop-opacity=".7" />
+      <stop offset="100%" stop-color="#ffb703" stop-opacity="0" />
+    </radialGradient>
 
-    <linearGradient id="gradRim" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffb703" />
-      <stop offset="50%" stop-color="#ffffff" />
-      <stop offset="100%" stop-color="#ffb703" />
-    </linearGradient>
-
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="16" result="blur" />
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
       <feComposite in="SourceGraphic" in2="blur" operator="over" />
     </filter>
-    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="10" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-    </filter>
-    <filter id="bevel" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="1.2" result="blur" />
-      <feSpecularLighting surfaceScale="3" specularConstant="1.3" specularExponent="16" lighting-color="#fff">
-        <fePointLight x="-250" y="-250" z="400" />
-      </feSpecularLighting>
-      <feComposite in="SourceGraphic" operator="in" />
-      <feComposite in="SourceGraphic" operator="over" />
-    </filter>
+
+    <radialGradient id="particleGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffb703" stop-opacity=".9" />
+      <stop offset="100%" stop-color="#ffb703" stop-opacity="0" />
+    </radialGradient>
   </defs>
 
-  <rect width="1200" height="460" fill="url(#gradBack)" />
+  <rect width="600" height="400" fill="url(#bgVignette)" />
 
-  <circle cx="860" cy="300" r="430" fill="url(#gradSpot)" opacity=".55" filter="url(#softGlow)" />
+  <rect x="1" y="1" width="598" height="398" fill="none" stroke="url(#borderGrad)" stroke-width="2.5" opacity=".9" filter="url(#softGlow)" />
 
-  <g id="floorGrid" stroke-linecap="round">
-    <line x1="90" y1="395" x2="1200" y2="395" stroke="#ffb703" stroke-width="1.3" opacity=".17">
-      <animate attributeName="stroke-dashoffset" from="0" to="60" dur="2s" repeatCount="indefinite" />
-    </line>
-    <line x1="90" y1="415" x2="1200" y2="415" stroke="#ff6b00" stroke-width="1" opacity=".14">
-      <animate attributeName="stroke-dashoffset" from="0" to="-60" dur="2.6s" repeatCount="indefinite" />
-    </line>
-    <line x1="90" y1="435" x2="1200" y2="435" stroke="#ffb703" stroke-width="1" opacity=".12">
-      <animate attributeName="stroke-dashoffset" from="0" to="60" dur="3s" repeatCount="indefinite" />
-    </line>
-    <path d="M 90 395 Q 470 150 860 395" fill="none" stroke="#ffb703" stroke-width="1.4" opacity=".22">
-      <animate attributeName="stroke-dashoffset" from="0" to="80" dur="2.2s" repeatCount="indefinite" />
-    </path>
-    <path d="M 1200 395 Q 730 140 860 395" fill="none" stroke="#ff6b00" stroke-width="1.2" opacity=".2">
-      <animate attributeName="stroke-dashoffset" from="0" to="-70" dur="2.8s" repeatCount="indefinite" />
-    </path>
-    <path d="M 90 415 Q 450 200 860 395" fill="none" stroke="#ffb703" stroke-width="1" opacity=".16">
-      <animate attributeName="stroke-dashoffset" from="0" to="90" dur="3.4s" repeatCount="indefinite" />
-    </path>
-  </g>
+  <rect x="45" y="62" width="510" height="308" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1" />
 
-  <g id="pedestal" transform="translate(860,395)">
-    <circle r="36" fill="none" stroke="#ffb703" stroke-width="2.5" opacity=".52" filter="url(#glow)">
-      <animate attributeName="r" values="30;40;30" dur="4s" repeatCount="indefinite" />
-      <animate attributeName="opacity" values=".38;.72;.38" dur="4s" repeatCount="indefinite" />
-    </circle>
-    <circle r="36" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1" opacity=".55" />
-    <circle r="24" fill="none" stroke="#ff6b00" stroke-width="1.5" opacity=".42" filter="url(#glow)">
-      <animate attributeName="stroke-dashoffset" values="0;150" dur="3s" repeatCount="indefinite" />
-    </circle>
-    <circle r="11" fill="#ffb703" opacity=".92" filter="url(#glow)">
-      <animate attributeName="r" values="8;13;8" dur="2.5s" repeatCount="indefinite" />
-    </circle>
-    <radialGradient id="pedestalGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="rgba(255,183,3,.32)" />
-      <stop offset="100%" stop-color="rgba(255,183,3,0)" />
-    </radialGradient>
-    <circle r="72" fill="url(#pedestalGlow)" opacity=".3" />
-  </g>
+  <text x="45" y="75" fill="#ffb703" font-family="Outfit,Inter,sans-serif" font-size="13" font-weight="800" letter-spacing="4" style="filter:url(#softGlow)">COLD-PRESSED &#8226; 100% ORGANIC</text>
 
-  <g id="holoRings" transform="translate(860,240)">
-    <ellipse rx="110" ry="30" fill="none" stroke="#ffb703" stroke-width="2" opacity=".42" filter="url(#glow)" transform="rotate(-20)">
-      <animate attributeName="stroke-dashoffset" values="0;879" dur="5s" repeatCount="indefinite" />
-    </ellipse>
-    <ellipse rx="82" ry="22" fill="none" stroke="#ff6b00" stroke-width="1.5" opacity=".38" filter="url(#glow)" transform="rotate(-20)">
-      <animate attributeName="stroke-dashoffset" values="0;653" dur="6.4s" repeatCount="indefinite" />
-    </ellipse>
-    <circle r="3" fill="#fff" filter="url(#glow)">
-      <animateMotion path="M 0,-110 A 110,110 0 0,1 0,110 A 110,110 0 0,1 0,-110" dur="5s" repeatCount="indefinite" rotate="auto" />
-      <animate attributeName="opacity" values=".5;1;.5" dur="5s" repeatCount="indefinite" />
-    </circle>
-    <circle r="2.5" fill="#ffd966" filter="url(#glow)">
-      <animateMotion path="M 0,-82 A 82,82 0 0,1 0,82 A 82,82 0 0,1 0,-82" dur="6.6s" repeatCount="indefinite" rotate="auto" />
-      <animate attributeName="opacity" values=".4;.9;.4" dur="6.6s" repeatCount="indefinite" />
-    </circle>
-    <animateTransform attributeName="transform" type="rotate" values="0 0 0; 14 0 0; -8 0 0; 0 0 0" dur="5s" repeatCount="indefinite" />
-  </g>
+  <text x="45" y="145" fill="#ffffff" font-family="Outfit,Inter,sans-serif" font-size="56" font-weight="900" style="filter:url(#softGlow)">JUICEVERSE</text>
 
-  <g id="glass" transform="translate(860,230)">
-    <ellipse cx="0" cy="152" rx="54" ry="14" fill="rgba(255,255,255,.14)" />
-    <ellipse cx="0" cy="152" rx="54" ry="14" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="1.4" />
-
-    <path d="M -6 152 L -6 106 L 6 106 L 6 152 Z" fill="rgba(255,255,255,.16)" />
-
-    <path id="bowl" d="M -60 106 Q -74 62 -34 22 Q 10 22 34 62 Q 74 106 60 106 Q 50 118 -2 122 Q -50 118 -60 106 Z" fill="url(#gradGlass)" stroke="rgba(255,255,255,.26)" stroke-width="1.4" />
-    <path d="M -56 103 Q -70 60 -32 24 Q 8 24 32 60 Q 70 103 56 103 Q 48 114 -4 118 Q -48 114 -56 103 Z" fill="rgba(255,255,255,.05)" opacity=".65" />
-
-    <path d="M -52 32 Q -42 24 -36 30 L -32 102 Q -26 96 -32 88 Z" fill="url(#gradSpec)" opacity=".55" />
-    <path d="M 52 34 Q 42 26 36 32 L 32 104 Q 26 98 32 90 Z" fill="url(#gradSpec)" opacity=".45" />
-    <path d="M -14 24 Q -4 22 6 28 L 8 106 Q 4 98 -4 92 Z" fill="url(#gradSpec)" opacity=".5" />
-
-    <ellipse cx="0" cy="22" rx="60" ry="10" fill="none" stroke="url(#gradRim)" stroke-width="3" opacity=".95" filter="url(#glow)" />
-    <ellipse cx="0" cy="22" rx="60" ry="10" fill="none" stroke="rgba(255,255,255,.52)" stroke-width="1" opacity=".8" />
-    <ellipse cx="0" cy="26" rx="56" ry="7" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1" opacity=".6" />
-
-    <path d="M -60 22 Q -74 30 -60 38 Q -50 34 -34 30 Q -10 26 10 30 Q 34 34 50 38 Q 74 30 60 22 Z" fill="rgba(255,255,255,.12)" />
-
-    <g id="liquid">
-      <path id="liqBody" d="M -54 86 Q -30 76 0 82 Q 30 76 54 86 L 52 100 Q 0 108 -52 100 Z" fill="url(#gradLiquid)" opacity=".94" />
-      <path id="liqSurface" d="M -54 86 Q -28 74 0 82 Q 28 74 54 86" fill="none" stroke="url(#gradLiquidTop)" stroke-width="4" opacity=".85">
-        <animate attributeName="d" dur="4s" repeatCount="indefinite"
-          values="M -54 86 Q -28 74 0 82 Q 28 74 54 86;
-                  M -54 82 Q -28 70 0 78 Q 28 70 54 82;
-                  M -54 86 Q -28 74 0 82 Q 28 74 54 86" />
-      </path>
-      <path d="M -54 86 Q -28 76 0 84 Q 28 76 54 86 L 50 92 Q 0 98 -50 92 Z" fill="rgba(255,255,255,.24)" opacity=".55" />
-    </g>
-
-    <ellipse cx="0" cy="164" rx="64" ry="10" fill="#ffb703" opacity=".11" filter="url(#softGlow)">
-      <animate attributeName="opacity" values=".07;.17;.07" dur="3s" repeatCount="indefinite" />
-    </ellipse>
-  </g>
-
-  <g id="citrusWheel" transform="translate(860,252)">
-    <circle r="31" fill="none" stroke="#ff8c1a" stroke-width="2.5" opacity=".9" filter="url(#glow)" />
-    <circle r="31" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="1" opacity=".65" />
-    <g stroke="#ff6b00" stroke-width="1.2" opacity=".72">
-      <line x1="0" y1="-31" x2="0" y2="31" />
-      <line x1="-27" y1="-16" x2="27" y2="16" />
-      <line x1="27" y1="-16" x2="-27" y2="16" />
-    </g>
-    <circle r="7" fill="#ffb703" opacity=".88" filter="url(#glow)" />
-    <circle cx="-19" cy="-11" r="4.5" fill="#c94a0f" opacity=".8" />
-    <circle cx="19" cy="-11" r="4.5" fill="#c94a0f" opacity=".8" />
-    <circle cx="-15" cy="17" r="4" fill="#ffd966" opacity=".8" />
-    <circle cx="15" cy="17" r="4" fill="#ffd966" opacity=".8" />
-    <circle r="31" fill="none" stroke="#e8590c" stroke-width="3" opacity=".82" />
-    <circle r="28" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="1" opacity=".55" />
-    <path d="M -17 -9 Q -9 -15 0 -11 Q 9 -15 17 -9 L 15 -5 Q 0 0 -15 -5 Z" fill="rgba(255,255,255,.42)" opacity=".7" />
-    <animateTransform attributeName="transform" type="rotate" values="0 0 0; 360 0 0" dur="7s" repeatCount="indefinite" />
-  </g>
-
-  <g id="iceCubes">
-    <g transform="translate(-92, 42) rotate(-18)">
-      <path d="M 0 0 L 28 15 L 14 36 L -16 22 Z" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.5)" stroke-width="1.5" filter="url(#bevel)" />
-      <path d="M 2 2 L 26 15 L 12 34 L -14 24 Z" fill="rgba(255,255,255,.42)" opacity=".55" />
-      <animateTransform attributeName="transform" type="translate" values="-92,42; -90,36; -92,42" dur="3s" repeatCount="indefinite" />
-      <animateTransform attributeName="transform" type="rotate" values="-18 0 0; -12 0 0; -18 0 0" dur="3s" repeatCount="indefinite" />
-    </g>
-    <g transform="translate(42, -28) rotate(28)">
-      <path d="M 0 0 L 24 13 L 12 32 L -14 20 Z" fill="rgba(255,255,255,.17)" stroke="rgba(255,255,255,.48)" stroke-width="1.3" filter="url(#bevel)" />
-      <path d="M 2 2 L 22 13 L 10 30 L -12 22 Z" fill="rgba(255,255,255,.4)" opacity=".5" />
-      <animateTransform attributeName="transform" type="translate" values="42,-28; 46,-22; 42,-28" dur="3.7s" repeatCount="indefinite" />
-      <animateTransform attributeName="transform" type="rotate" values="28 0 0; 36 0 0; 28 0 0" dur="3.7s" repeatCount="indefinite" />
-    </g>
-    <g transform="translate(-28, -58) rotate(-14)">
-      <path d="M 0 0 L 22 11 L 10 30 L -14 18 Z" fill="rgba(255,255,255,.19)" stroke="rgba(255,255,255,.48)" stroke-width="1.3" filter="url(#bevel)" />
-      <path d="M 2 2 L 20 11 L 8 28 L -12 20 Z" fill="rgba(255,255,255,.36)" opacity=".48" />
-      <animateTransform attributeName="transform" type="translate" values="-28,-58; -26,-64; -28,-58" dur="2.9s" repeatCount="indefinite" />
-      <animateTransform attributeName="transform" type="rotate" values="-14 0 0; -8 0 0; -14 0 0" dur="2.9s" repeatCount="indefinite" />
-    </g>
-  </g>
-
-  <g id="droplets">
-    <g transform="translate(-62, -18)">
-      <path d="M 0 0 Q 2 -13 4 0 Q 2 13 0 0" fill="#ffb703" opacity=".9" filter="url(#glow)">
-        <animateTransform attributeName="transform" type="translate" values="0,0; 2,-20; 0,0" dur="2.6s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values=".5;1;.5" dur="2.6s" repeatCount="indefinite" />
-      </path>
-    </g>
-    <g transform="translate(92, 12)">
-      <path d="M 0 0 Q 2 -15 4 0 Q 2 15 0 0" fill="#ffd966" opacity=".85" filter="url(#glow)">
-        <animateTransform attributeName="transform" type="translate" values="0,0; -3,-24; 0,0" dur="3.3s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values=".4;.9;.4" dur="3.3s" repeatCount="indefinite" />
-      </path>
-    </g>
-    <g transform="translate(-112, 62)">
-      <path d="M 0 0 Q 2 -11 4 0 Q 2 11 0 0" fill="#ff6b00" opacity=".8" filter="url(#glow)">
-        <animateTransform attributeName="transform" type="translate" values="0,0; 1,-16; 0,0" dur="3s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values=".45;.85;.45" dur="3s" repeatCount="indefinite" />
-      </path>
-    </g>
-    <g transform="translate(112, 72)">
-      <path d="M 0 0 Q 2 -12 4 0 Q 2 12 0 0" fill="#c94a0f" opacity=".85" filter="url(#glow)">
-        <animateTransform attributeName="transform" type="translate" values="0,0; -2,-20; 0,0" dur="3.9s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values=".5;1;.5" dur="3.9s" repeatCount="indefinite" />
-      </path>
-    </g>
-    <g transform="translate(-152, 102)">
-      <path d="M 0 0 Q 2 -10 4 0 Q 2 10 0 0" fill="#ffb703" opacity=".7" filter="url(#glow)">
-        <animateTransform attributeName="transform" type="translate" values="0,0; 1,-14; 0,0" dur="4.1s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values=".3;.7;.3" dur="4.1s" repeatCount="indefinite" />
-      </path>
-    </g>
-    <g transform="translate(152, 112)">
-      <path d="M 0 0 Q 2 -11 4 0 Q 2 11 0 0" fill="#ffd966" opacity=".72" filter="url(#glow)">
-        <animateTransform attributeName="transform" type="translate" values="0,0; -1,-18; 0,0" dur="3.2s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values=".4;.8;.4" dur="3.2s" repeatCount="indefinite" />
-      </path>
-    </g>
-    <g transform="translate(-82, -68)">
-      <path d="M 0 0 Q 2 -9 4 0 Q 2 9 0 0" fill="#ff6b00" opacity=".78" filter="url(#glow)">
-        <animateTransform attributeName="transform" type="translate" values="0,0; 2,-15; 0,0" dur="2.7s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values=".5;.9;.5" dur="2.7s" repeatCount="indefinite" />
-      </path>
-    </g>
-    <g transform="translate(82, -38)">
-      <path d="M 0 0 Q 2 -10 4 0 Q 2 10 0 0" fill="#c94a0f" opacity=".7" filter="url(#glow)">
-        <animateTransform attributeName="transform" type="translate" values="0,0; -1,-17; 0,0" dur="3.6s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values=".35;.75;.35" dur="3.6s" repeatCount="indefinite" />
-      </path>
-    </g>
-  </g>
-
-  <g id="ambience">
-    <circle cx="700" cy="118" r="2" fill="#ffb703" opacity=".62" filter="url(#glow)">
-      <animateTransform attributeName="transform" type="translate" values="0,0; 4,-22; 0,0" dur="3.5s" repeatCount="indefinite" />
-      <animate attributeName="opacity" values=".2;.8;.2" dur="3.5s" repeatCount="indefinite" />
-    </circle>
-    <circle cx="1020" cy="88" r="2.5" fill="#ffd966" opacity=".58" filter="url(#glow)">
-      <animateTransform attributeName="transform" type="translate" values="0,0; -5,-26; 0,0" dur="4.3s" repeatCount="indefinite" />
-      <animate attributeName="opacity" values=".2;.85;.2" dur="4.3s" repeatCount="indefinite" />
-    </circle>
-    <circle cx="760" cy="168" r="1.5" fill="#ff6b00" opacity=".5" filter="url(#glow)">
-      <animateTransform attributeName="transform" type="translate" values="0,0; 3,-18; 0,0" dur="3s" repeatCount="indefinite" />
-      <animate attributeName="opacity" values=".15;.7;.15" dur="3s" repeatCount="indefinite" />
-    </circle>
-    <circle cx="940" cy="150" r="2" fill="#ffb703" opacity=".55" filter="url(#glow)">
-      <animateTransform attributeName="transform" type="translate" values="0,0; -4,-20; 0,0" dur="3.8s" repeatCount="indefinite" />
-      <animate attributeName="opacity" values=".2;.8;.2" dur="3.8s" repeatCount="indefinite" />
-    </circle>
-  </g>
-
-  <text x="65" y="90" fill="#ffb703" font-family="Outfit,Inter,sans-serif" font-size="13" font-weight="800" letter-spacing="4" style="filter:url(#softGlow)">COLD-PRESSED &#8226; 100% ORGANIC &#8226; 3D BAR</text>
-
-  <text x="65" y="158" fill="#ffffff" font-family="Outfit,Inter,sans-serif" font-size="58" font-weight="900" letter-spacing="5" style="filter:url(#softGlow)">JUICEVERSE</text>
-
-  <text x="65" y="198" fill="#ff6b00" font-family="Outfit,Inter,sans-serif" font-size="15" font-weight="700" letter-spacing="2.5" style="filter:url(#softGlow)">FRESH FRUITS &#8226; FRESH JUICE &#8226; FRESH YOU</text>
+  <text x="45" y="185" fill="#ff6b00" font-family="Outfit,Inter,sans-serif" font-size="14" font-weight="700" letter-spacing="2.5" style="filter:url(#softGlow)">FRESH FRUITS &#8226; FRESH JUICE &#8226; FRESH YOU</text>
 
   <g font-family="Outfit,Inter,sans-serif" font-size="12" font-weight="800" letter-spacing="1.5" fill="#ffffff" style="filter:url(#softGlow)">
-    <text x="65" y="248">FRESHNESS 100%</text>
-    <text x="65" y="302">VITAMIN C BOOST</text>
-    <text x="65" y="356">ZERO PRESERVATIVES</text>
+    <text x="45" y="230">FRESHNESS 100%</text>
+    <text x="45" y="284">VITAMIN C BOOST</text>
+    <text x="45" y="338">ZERO PRESERVATIVES</text>
   </g>
 
-  <g id="telemetry">
-    <rect x="65" y="259" width="470" height="11" rx="5.5" fill="rgba(255,255,255,.1)" />
-    <rect x="65" y="259" width="470" height="11" rx="5.5" fill="#ffb703" opacity=".95" filter="url(#glow)">
-      <animate attributeName="width" values="0;470" dur="2s" repeatCount="indefinite" />
-    </rect>
+  <rect x="45" y="241" width="470" height="10" rx="5" fill="rgba(255,255,255,.1)" />
+  <rect x="45" y="241" width="470" height="10" rx="5" fill="#ffb703" opacity=".95" filter="url(#softGlow)">
+    <animate attributeName="width" values="0;470" dur="2s" repeatCount="indefinite" />
+  </rect>
 
-    <rect x="65" y="313" width="470" height="11" rx="5.5" fill="rgba(255,255,255,.1)" />
-    <rect x="65" y="313" width="380" height="11" rx="5.5" fill="#ff6b00" opacity=".92" filter="url(#glow)">
-      <animate attributeName="width" values="0;380" dur="2.5s" repeatCount="indefinite" />
-    </rect>
+  <rect x="45" y="295" width="470" height="10" rx="5" fill="rgba(255,255,255,.1)" />
+  <rect x="45" y="295" width="365" height="10" rx="5" fill="#ff6b00" opacity=".92" filter="url(#softGlow)">
+    <animate attributeName="width" values="0;365" dur="2.5s" repeatCount="indefinite" />
+  </rect>
 
-    <rect x="65" y="367" width="470" height="11" rx="5.5" fill="rgba(255,255,255,.1)" />
-    <rect x="65" y="367" width="0" height="11" rx="5.5" fill="#ffb703" opacity=".9" filter="url(#glow)" />
-  </g>
+  <rect x="45" y="349" width="470" height="10" rx="5" fill="rgba(255,255,255,.1)" />
+  <rect x="45" y="349" width="0" height="10" rx="5" fill="#ffb703" opacity=".9" filter="url(#softGlow)" />
 
-  <g>
-    <text x="545" y="268" fill="#ffb703" font-family="Outfit,Inter,sans-serif" font-size="12" font-weight="900">
+  <g id="percentReadouts" font-family="Outfit,Inter,sans-serif" font-size="12" font-weight="900" fill="#ffb703" style="filter:url(#softGlow)">
+    <text x="525" y="250">
       <animate attributeName="opacity" values=".4;1;.4" dur="1.8s" repeatCount="indefinite" />
       100%
     </text>
-    <text x="545" y="322" fill="#ff6b00" font-family="Outfit,Inter,sans-serif" font-size="12" font-weight="900">
+    <text x="525" y="304">
       <animate attributeName="opacity" values=".4;1;.4" dur="2.2s" repeatCount="indefinite" />
       82%
     </text>
-    <text x="545" y="376" fill="#ffb703" font-family="Outfit,Inter,sans-serif" font-size="12" font-weight="900">
+    <text x="525" y="358">
       <animate attributeName="opacity" values=".3;.9;.3" dur="2.6s" repeatCount="indefinite" />
       0%
     </text>
+  </g>
+
+  <rect x="45" y="62" width="2" height="308" fill="#ffb703" opacity="0" filter="url(#softGlow)">
+    <animate attributeName="y" values="62;370" dur="2.2s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0;.85;0" dur="2.2s" repeatCount="indefinite" />
+  </rect>
+  <rect x="553" y="62" width="2" height="34" fill="#ffffff" opacity="0" filter="url(#softGlow)">
+    <animate attributeName="y" values="62;370" dur="2.2s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0;1;0" dur="2.2s" repeatCount="indefinite" />
+  </rect>
+
+  <g id="particles">
+    <circle cx="80" cy="160" r="2.5" fill="url(#particleGlow)" filter="url(#softGlow)">
+      <animateTransform attributeName="transform" type="translate" values="0,0; -12,-45; 0,0" dur="4s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values=".3;1;.3" dur="4s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="520" cy="130" r="3" fill="url(#particleGlow)" filter="url(#softGlow)">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 10,-60; 0,0" dur="5s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values=".2;1;.2" dur="5s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="240" cy="320" r="2" fill="url(#particleGlow)" filter="url(#softGlow)">
+      <animateTransform attributeName="transform" type="translate" values="0,0; -8,-35; 0,0" dur="3.5s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values=".4;1;.4" dur="3.5s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="560" cy="340" r="2.5" fill="url(#particleGlow)" filter="url(#softGlow)">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 6,-50; 0,0" dur="4.6s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values=".3;1;.3" dur="4.6s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="110" cy="100" r="1.5" fill="url(#particleGlow)" filter="url(#softGlow)">
+      <animateTransform attributeName="transform" type="translate" values="0,0; -6,-30; 0,0" dur="3s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values=".2;.9;.2" dur="3s" repeatCount="indefinite" />
+    </circle>
   </g>
 </svg>
